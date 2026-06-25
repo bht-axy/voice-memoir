@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>回忆录</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007AFF'/%3E%3Ctext x='16' y='22' font-size='18' fill='white' text-anchor='middle'%3E📖%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="回忆录">
+<meta name="theme-color" content="#F2F2F7">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+  <header id="app-header">
+    <h1 id="user-name-display">回忆录</h1>
+    <button id="btn-settings" class="icon-btn" title="设置" aria-label="设置">⚙</button>
+  </header>
+
+  <!-- ============ 登录页 ============ -->
+  <section id="page-login" class="page active">
+    <div class="login-content">
+      <div class="login-header">
+        <div class="login-icon">📖</div>
+        <h1 class="login-title">回忆录</h1>
+        <p class="login-subtitle">用声音记录你的人生故事</p>
+      </div>
+      <div id="login-step-profiles">
+        <div class="login-body">
+          <div id="login-profiles" class="login-profiles">
+            <p class="hint-text">加载中…</p>
+          </div>
+        </div>
+        <div class="login-create">
+          <button id="btn-show-create" class="big-action-btn secondary">
+            <span>新建账号</span>
+          </button>
+          <div id="create-form" class="create-form hidden">
+            <input type="text" id="input-new-name" class="login-input" placeholder="输入称呼，如：爷爷" maxlength="10">
+            <button id="btn-confirm-create" class="big-action-btn">确认创建</button>
+            <button id="btn-cancel-create" class="text-btn">取消</button>
+          </div>
+        </div>
+      </div>
+      <div id="login-step-mode" class="hidden">
+        <div id="mode-profile-name" class="mode-profile-name"></div>
+        <p class="mode-label">选择记录方式</p>
+        <button class="big-action-btn" id="btn-mode-self">
+          <span>🎙 自述</span>
+        </button>
+        <p class="mode-desc">讲述自己的经历和故事</p>
+        <button class="big-action-btn secondary" id="btn-mode-family">
+          <span>💬 回忆</span>
+        </button>
+        <p class="mode-desc">讲述亲人的经历和故事</p>
+        <button class="text-btn" id="btn-back-to-profiles">← 选择其他账号</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-home" class="page">
+    <div class="home-content">
+      <p class="home-subtitle">用声音记录你的人生故事</p>
+      <button id="btn-new-session" class="big-action-btn">开始新的回忆</button>
+      <button id="btn-continue" class="big-action-btn secondary" style="display:none">继续上次的回忆</button>
+    </div>
+  </section>
+
+  <section id="page-session" class="page">
+    <div id="session-header">
+      <button id="btn-back" class="icon-btn" aria-label="返回">←</button>
+      <span id="session-title">一段回忆</span>
+      <span id="word-count">0 字</span>
+    </div>
+
+    <div id="questions-area" class="card">
+      <div class="card-header">
+        <span>💭 回忆提示</span>
+        <button id="btn-new-questions" class="small-btn">换一批</button>
+      </div>
+      <div id="questions-list">
+        <p class="hint-text">正在为你准备回忆话题…</p>
+      </div>
+      <button id="btn-read-questions" class="text-btn">🔊 朗读提示</button>
+    </div>
+
+    <div id="record-area" class="card">
+      <div class="record-status" id="record-status">
+        <span id="status-dot" class="status-dot idle"></span>
+        <span id="status-text">点击下方按钮开始口述</span>
+      </div>
+      <div id="wave-animation" class="wave-container hidden">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+      <button id="btn-record" class="big-action-btn record-btn">
+        <span class="btn-icon">🎙</span>
+        <span class="btn-text" id="record-btn-text">开始口述</span>
+      </button>
+    </div>
+
+    <div id="transcript-area" class="card">
+      <div class="card-header">
+        <span>📝 正在识别</span>
+      </div>
+      <div id="transcript-content" class="transcript-box">
+        <p class="hint-text">你说的话会实时显示在这里…</p>
+      </div>
+    </div>
+
+    <div id="memoir-area" class="card highlight">
+      <div class="card-header">
+        <span>📖 整理后的回忆</span>
+        <span id="memoir-status" class="status-badge">等待内容</span>
+      </div>
+      <div id="memoir-content" class="memoir-box">
+        <p class="hint-text">你的口述内容会被整理成优美的回忆文字…</p>
+      </div>
+      <div class="memoir-actions">
+        <button id="btn-copy-memoir" class="small-btn">📋 复制</button>
+        <button id="btn-read-memoir" class="small-btn">🔊 朗读</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-history" class="page">
+    <div id="history-header">
+      <button id="btn-back-history" class="icon-btn" aria-label="返回">←</button>
+      <span id="history-title">回忆录</span>
+      <div class="history-actions">
+        <button id="btn-select-all" class="small-btn">全选</button>
+        <button id="btn-export-history" class="small-btn">导出</button>
+      </div>
+    </div>
+    <div id="history-list">
+      <p class="hint-text">还没有保存的回忆，开始你的第一段吧！</p>
+    </div>
+  </section>
+
+  <section id="page-organize" class="page">
+    <div id="organize-header">
+      <span id="organize-title">整理回忆录</span>
+    </div>
+    <div id="organize-info" class="card">
+      <div class="organize-info-row">
+        <span class="organize-label">上次整理</span>
+        <span id="organize-last-time" class="organize-value">尚未整理</span>
+      </div>
+      <div class="organize-info-row">
+        <span class="organize-label">待整理记录</span>
+        <span id="organize-pending-count" class="organize-value">0 条</span>
+      </div>
+    </div>
+    <button id="btn-start-organize" class="big-action-btn">开始整理</button>
+    <div id="organize-status" class="organize-status hidden">
+      <span id="organize-status-dot" class="status-dot idle"></span>
+      <span id="organize-status-text">整理中…</span>
+    </div>
+    <div id="organize-result-area" class="card highlight">
+      <div class="card-header">
+        <span>📖 整理后的回忆录</span>
+        <span id="organize-result-status" class="status-badge">等待整理</span>
+      </div>
+      <div id="organize-result-content" class="memoir-box">
+        <p class="hint-text">整理完成后，这里会显示你的完整回忆录…</p>
+      </div>
+      <div class="memoir-actions">
+        <button id="btn-copy-organized" class="small-btn">📋 复制</button>
+        <button id="btn-read-organized" class="small-btn">🔊 朗读</button>
+        <button id="btn-export-organized" class="small-btn">导出</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <span>设置</span>
+        <button id="btn-close-settings" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="api-endpoint">API 地址</label>
+          <input type="text" id="api-endpoint" placeholder="https://api.openai.com/v1">
+        </div>
+        <div class="form-group">
+          <label for="api-key">API Key</label>
+          <input type="password" id="api-key" placeholder="sk-...">
+        </div>
+        <div class="form-group">
+          <label for="api-model">模型名称</label>
+          <input type="text" id="api-model" placeholder="gpt-4o-mini">
+        </div>
+        <p class="form-hint">支持 OpenAI 兼容接口（DeepSeek、智谱、通义千问等）</p>
+        <div class="form-group">
+          <label for="user-name">回忆人称呼</label>
+          <input type="text" id="user-name" placeholder="如：爷爷" readonly>
+          <p class="form-hint">与当前登录账号一致</p>
+        </div>
+        <button id="btn-save-settings" class="big-action-btn secondary">保存</button>
+        <div class="settings-divider"></div>
+        <div class="settings-danger-zone">
+          <p class="form-hint danger">删除账号后，该账号下的所有记录将无法恢复</p>
+          <button id="btn-delete-profile" class="big-action-btn danger">删除当前账号</button>
+        </div>
+        <p id="settings-status" class="form-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <nav id="bottom-nav">
+    <button id="nav-home" class="nav-btn active" data-page="page-home">
+      <span class="nav-icon">􀎞</span>
+      <span>首页</span>
+    </button>
+    <button id="nav-session" class="nav-btn" data-page="page-session">
+      <span class="nav-icon">🎙</span>
+      <span>回忆</span>
+    </button>
+    <button id="nav-history" class="nav-btn" data-page="page-history">
+      <span class="nav-icon">📚</span>
+      <span>记录</span>
+    </button>
+    <button id="nav-organize" class="nav-btn" data-page="page-organize">
+      <span class="nav-icon">📖</span>
+      <span>整理</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="api.js"></script>
+<script src="speech.js"></script>
+<script src="storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

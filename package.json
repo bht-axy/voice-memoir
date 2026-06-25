@@ -1,0 +1,25 @@
+{
+  "name": "voice-memoir",
+  "version": "1.0.0",
+  "description": "用声音记录人生故事 - 老人语音口述回忆录",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build step required for static files'",
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "build:apk": "npx cap sync && npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "keywords": [
+    "voice",
+    "memoir",
+    "recorder",
+    "android",
+    "capacitor"
+  ],
+  "license": "MIT"
+}
